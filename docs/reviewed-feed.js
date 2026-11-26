@@ -1,0 +1,1 @@
+window.DAYBOOK_RESEARCH_FEED = null;

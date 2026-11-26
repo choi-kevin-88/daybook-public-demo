@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A private preview of Daybook's sourced stock research library.">
+  <title>Daybook — What Changed Today</title>
+  <link rel="stylesheet" href="library.css">
+  <script defer src="fictional-feed.js"></script>
+  <script defer src="reviewed-feed.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Daybook home"><span class="brand-mark" aria-hidden="true">D</span><span>daybook</span></a>
+    <span class="preview-label">Interactive demo</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">STOCK RESEARCH LIBRARY</p>
+        <h1 id="page-title">What Changed Today</h1>
+        <p class="intro">Company filings, earnings updates, and notable market activity—with a link to the source behind every story.</p>
+        <div class="hero-actions">
+          <button type="button" class="primary-button" id="follow-sample">Follow a sample stock</button>
+          <button type="button" class="secondary-button" id="hero-paid-toggle">Try paid demo</button>
+        </div>
+        <p class="hero-action-note"><a href="historical-examples.html">Browse three historical company examples</a></p>
+        <p class="hero-action-note">One click follows fictional ALFA, filters the feed to its story, and opens a Priority alert preview. <a href="sample-stock.html">Preview ALFA’s fictional 30-day chart</a>.</p>
+      </div>
+      <aside class="fiction-banner" role="note">
+        <strong id="feed-disclosure-title">Fictional preview data</strong>
+        <span id="feed-disclosure-copy">Every ticker, event, and source record on this page is invented for demonstration. Nothing here describes a real company or market event.</span>
+      </aside>
+    </section>
+
+    <section class="toolbar" aria-label="Research library controls">
+      <div class="plan-switch data-switch" role="group" aria-label="Data source">
+        <button type="button" id="fictional-mode" class="mode-button" aria-pressed="true">Fictional walkthrough</button>
+        <button type="button" id="research-mode" class="mode-button" aria-pressed="false">Research snapshot</button>
+      </div>
+      <span id="plan-note" class="plan-note" aria-live="polite">Free preview · up to 6 sourced cards · 1 temporary favorite</span>
+      <label class="filter-control"><input id="watchlist-filter" type="checkbox"> <span>Only show my saved stocks</span></label>
+    </section>
+    <p class="watchlist-note">Your watchlist filters research stories; it does not generate advice based on what you own.</p>
+
+    <aside id="source-coverage" class="source-coverage" aria-live="polite" aria-atomic="true" aria-label="Source coverage status"></aside>
+
+    <section id="priority-alert" class="priority-alert" aria-labelledby="priority-title" hidden>
+      <div class="alert-heading"><span class="alert-dot" aria-hidden="true"></span><p class="eyebrow">SAMPLE PRIORITY ALERT · FICTIONAL</p></div>
+      <h2 id="priority-title">ALFA · Priority alert preview</h2>
+      <p><strong>What happened?</strong> Aster Labs’ fictional Nov 25 evening filing lowers its full-year revenue range again; the chart page labels the Nov 19 filing as an earlier update.</p>
+      <p><strong>Why it matters:</strong> A guidance change can alter how readers assess the company’s operating outlook. This sample does not make a stock call.</p>
+      <p class="alert-source">Source: <a href="#sample-alert-source">Fictional Aster Labs filing</a> · Published <time datetime="2026-11-26T04:42:00Z">Nov 25, 2026, 8:42 PM PT</time> · Daybook found it <time datetime="2026-11-26T04:49:00Z">Nov 25, 2026, 8:49 PM PT</time></p>
+      <details class="source-record alert-source-record" id="sample-alert-source"><summary>Fictional source record</summary><p>Aster Labs filing · ALFA · published Nov 25, 2026, 8:42 PM PT · checked Nov 25, 2026, 8:49 PM PT.</p><p>Invented for this preview; not an external publication or a real company disclosure.</p></details>
+      <p class="alert-detail-link"><a href="sample-stock.html">See ALFA’s 30-day sample stock detail →</a></p>
+    </section>
+  <p id="live-status" class="status-live" aria-live="polite"></p>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">SOURCE-LINKED UPDATES</p><h2>Research stories</h2></div>
+      <span id="result-count" class="result-count" aria-live="polite"></span>
+    </div>
+    <p id="empty-state" class="empty-state" hidden>No material updates in this check. Daybook keeps the last checked time and does not fill the feed with low-value items.</p>
+    <div id="feed-controls" class="feed-controls" aria-label="Stock display controls">
+      <div class="plan-switch view-switch" role="group" aria-label="Story layout">
+        <button type="button" id="cards-view" class="mode-button" aria-pressed="true">Cards</button>
+        <button type="button" id="list-view" class="mode-button" aria-pressed="false">Detailed list</button>
+      </div>
+      <label class="sort-control" for="sort-by">Sort by
+        <select id="sort-by">
+          <option value="priority">Source priority</option>
+          <option value="newest">Newest</option>
+          <option value="checked">Recently checked</option>
+          <option value="ticker">Ticker A–Z</option>
+        </select>
+      </label>
+    </div>
+    <section id="story-grid" class="story-grid" aria-label="Research stories"></section>
+
+    <section class="access-panel" aria-labelledby="access-title">
+      <div><p class="eyebrow">PAID DEMO · CHECKOUT OFF</p><h2 id="access-title">Try a larger library</h2><p>The demo shows up to 15 cards, saves up to 10 stocks in this browser, and lets you mark saved stocks Priority. The fee is undecided; no payment is collected.</p></div>
+      <div class="access-actions"><button type="button" class="secondary-button" id="try-paid-bottom">Open paid demo</button><a class="source-link" href="paid-demo.html">Open the paid demo directly</a></div>
+    </section>
+  <p>External reference: <a href="https://www.nasdaqtrader.com/trader.aspx?id=tradehalts">View current trading halts on Nasdaq</a>. Daybook does not monitor this page or send halt alerts.</p>
+  <footer><span>Daybook research preview</span><span id="footer-disclosure">Fictional demonstration only · no trade calls · no predictive confidence</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Daybook interactive demo
+
+Static research-library demonstration using clearly labeled fictional data and three sourced historical company examples.
+
+GitHub Pages publishes `docs/`. Registration, payments and live feeds are not hosted here. The account/Stripe test backend is maintained separately in the private sanitized backup. No credentials, databases, private models or raw feeds are in this repository.
