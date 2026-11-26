@@ -33,9 +33,19 @@
       </div>
       <aside class="fiction-banner" role="note">
         <strong id="feed-disclosure-title">Fictional preview data</strong>
-        <span id="feed-disclosure-copy">Every ticker, event, and source record on this page is invented for demonstration. Nothing here describes a real company or market event.</span>
+        <span id="feed-disclosure-copy">Research stories in the walkthrough are fictional. The separate OpenTrader quote card displays real companies and delayed prices.</span>
       </aside>
     </section>
+
+    <section class="quote-panel" aria-labelledby="quote-title">
+      <div class="section-heading"><div><p class="eyebrow">REAL COMPANIES · FREE DEMO</p><h2 id="quote-title">Stock quote</h2></div><strong class="quote-delay">Prices delayed 15 minutes</strong></div>
+      <label for="quote-symbol">Company <select id="quote-symbol"><option value="NASDAQ:AAPL">AAPL · Apple Inc.</option><option value="NASDAQ:MSFT">MSFT · Microsoft Corporation</option><option value="NASDAQ:AMZN">AMZN · Amazon.com, Inc.</option><option value="NASDAQ:NVDA">NVDA · NVIDIA Corporation</option><option value="NASDAQ:TSLA">TSLA · Tesla, Inc.</option><option value="NASDAQ:GOOGL">GOOGL · Alphabet Inc.</option><option value="NASDAQ:META">META · Meta Platforms, Inc.</option><option value="NASDAQ:AMD">AMD · Advanced Micro Devices, Inc.</option><option value="NASDAQ:INTC">INTC · Intel Corporation</option><option value="NASDAQ:NFLX">NFLX · Netflix, Inc.</option></select></label>
+      <div id="quote-widget" aria-label="OpenTrader delayed stock quote"></div>
+      <p id="quote-status" role="status">Quotes load directly from OpenTrader. If the widget or price is unavailable, use the source link below. Daybook does not substitute a price.</p>
+      <p><a href="https://opentrader.markets/" target="_blank" rel="noopener noreferrer">Quotes by OpenTrader</a> · <a href="https://opentrader.markets/embed.html" target="_blank" rel="noopener noreferrer">Source and delay information</a></p>
+      <p class="watchlist-note">The quote widget is separate from the fictional research stories. It does not supply Daybook price alerts.</p>
+    </section>
+    <p id="paid-quote-note" class="watchlist-note" hidden>OpenTrader quotes are available in the free demo. Inclusion in a paid dashboard awaits written confirmation.</p>
 
     <section class="toolbar" aria-label="Research library controls">
       <div class="plan-switch data-switch" role="group" aria-label="Data source">

@@ -139,7 +139,7 @@
     const node = $('source-coverage');
     if (!USING_RESEARCH_FEED) {
       node.className = 'source-coverage sample-current';
-      node.replaceChildren(text('strong', '', 'Demo data only. No live sources are connected.'));
+      node.replaceChildren(text('strong', '', 'Research stories use demo data. The separate OpenTrader quote widget displays prices delayed 15 minutes.'));
       return;
     }
     const total = FEED.length;
@@ -315,7 +315,29 @@
     return article;
   }
 
+  function renderQuote() {
+    const panel = document.querySelector('.quote-panel');
+    const host = $('quote-widget');
+    if (!panel || !host) return;
+    panel.hidden = state.paid;
+    $('paid-quote-note').hidden = !state.paid;
+    if (state.paid) { host.replaceChildren(); return; }
+    const symbol = $('quote-symbol').value;
+    if (host.dataset.symbol === symbol && host.firstChild) return;
+    host.dataset.symbol = symbol;
+    const frame = document.createElement('iframe');
+    // Same official quote embed URL/config produced by OpenTrader's loader.
+    // Keep provider execution cross-origin instead of loading its code into
+    // Daybook's account origin. Credit is always visible below the frame.
+    frame.src = 'https://demo.opentrader.markets/?view=embed#' + encodeURIComponent(JSON.stringify({ widget: 'quote', symbol, theme: 'light' }));
+    frame.title = `${symbol} · OpenTrader quote · delayed 15 minutes`;
+    frame.referrerPolicy = 'no-referrer';
+    host.replaceChildren(frame);
+  }
+  $('quote-symbol')?.addEventListener('change', renderQuote);
+
   function render() {
+    renderQuote();
     const stories = getStories();
     const limit = state.paid ? MAX_PAID : MAX_FREE;
     const shown = stories.slice(0, limit);
@@ -332,7 +354,7 @@
     $('feed-disclosure-title').textContent = USING_RESEARCH_FEED ? 'Researcher-reviewed source snapshot' : 'Fictional preview data';
     $('feed-disclosure-copy').textContent = USING_RESEARCH_FEED
       ? 'This view uses the separate researcher snapshot. It contains only reviewed source records and does not refresh sources live. An empty list can reflect incomplete coverage.'
-      : 'Every ticker, event, and source record on this page is invented for demonstration. Nothing here describes a real company or market event.';
+      : 'Research stories in the walkthrough are fictional. The separate OpenTrader quote card displays real companies and delayed prices.';
     $('footer-disclosure').textContent = USING_RESEARCH_FEED
       ? 'Reviewed source snapshot · no trade calls · no predictive confidence · sample Priority alert is fictional'
       : 'Fictional demonstration only · no trade calls · no predictive confidence';
